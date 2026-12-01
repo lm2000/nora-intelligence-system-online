@@ -98,10 +98,11 @@
       "id": "convert-prepare",
       "title": "Convert and Prepare",
       "description": "Extract text and create deterministic chunks.",
-      "detail": "Docling extracts supported binary documents while direct readers handle text. Deterministic preparation preserves original bytes and headings, creating document content hashes and chunks with stable identities without LLM summaries.",
+      "detail": "Docling extracts supported binary documents while direct readers handle text. Deterministic preparation preserves original bytes and headings, creating document content hashes and chunks with stable identities without LLM summaries. In a local test, an unreadable text file stopped the update. The previous release stayed active, with the same release history and Qdrant collection names. A separate conversion test retained the failure report in manifest.json.",
       "source": {
-        "path": "docs/workflows/ingestion/README.md",
-        "heading": "Processing contract"
+        "path": "docs/evaluation/VALIDATION.md",
+        "commit": "a138258ed340a34ba4de4aaae1b5473315e76eed",
+        "heading": "Conversion failure"
       },
       "summary": {
         "input": "Selected original documents.",

@@ -100,7 +100,11 @@ python -m playwright install chromium
 python scripts/ui_acceptance.py
 ```
 
-Alternatively, set `NIS_BROWSER_EXECUTABLE` to your installed Chrome executable and skip the Chromium download. The recorded run used that option. Expect `All UI acceptance checks passed` and ten passed checks in `.verification/ui-acceptance-*/ui-acceptance-result.json`. After a follow-up about cedar, reload restored the last reply and the same conversation ID. The check uses an in-memory backend and synthetic model and retrieval services. [Recorded browser result](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/dae206de9ca2681ad32fb3e4cd20858a5af34dfa/docs/evaluation/VALIDATION.md#clean-checkout-browser-acceptance).
+**Playwright Chromium.** The commands above install Chromium through Playwright. All ten checks passed on this path in the [four-route reproduction run](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/ad11ec43e8d9d6f7d750d6c7114b6738f718c772/docs/evaluation/VALIDATION.md#four-standalone-reproduce-routes).
+
+**Installed Google Chrome.** To use Chrome instead, skip the Chromium download and export `NIS_BROWSER_EXECUTABLE` with the full path to the Chrome executable before running the acceptance script. All ten checks passed in the [separate Chrome run](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/dae206de9ca2681ad32fb3e4cd20858a5af34dfa/docs/evaluation/VALIDATION.md#clean-checkout-browser-acceptance).
+
+For either path, expect `All UI acceptance checks passed` and ten passed checks in `.verification/ui-acceptance-*/ui-acceptance-result.json`. Reload restores the last reply and the same conversation ID. The check uses an in-memory backend and synthetic model and retrieval services.
 
 <h2 id="reference">Reference</h2>
 

@@ -23,7 +23,7 @@ The table keeps the environment, observed result, and qualification together.
     <tr id="atlas-offline-replay">
       <th scope="row">Atlas offline replay</th>
       <td><span class="evidence-label">Scope</span>Clean checkout of public commit <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/commit/1f44e9accce179f1b9a812489fff0c61410b871b"><code>1f44e9a</code></a> in a fresh Python 3.12 environment.</td>
-      <td><span class="evidence-label">Result</span>Finding <code>F1</code> added the required rollback rehearsal to <code>atlas-v2</code>. The replay completed with <code>requires_owner_review</code>.</td>
+      <td><span class="evidence-label">Result</span>The reviewer flagged the missing rollback rehearsal (finding <code>F1</code>). The example author included it in the supplied <code>atlas-v2</code> draft. The replay completed with <code>requires_owner_review</code>.</td>
       <td><span class="evidence-label">Limits and source</span>Two saved reviews, zero model calls. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/c429da68fd9b36cb18ac69df0798db43eeaa592c/docs/evaluation/VALIDATION.md#atlas-offline-replay">Recorded replay result</a> · <a href="../reproduce/#atlas-replay">Run the replay</a>.</td>
     </tr>
     <tr id="browser-acceptance">
