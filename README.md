@@ -76,3 +76,5 @@ Use cases is a top-level page linking the lab’s AI coordinator example and AI 
 Additional use cases: Interview Preparation describes a stage-specific preparation method; Client Research and Pitch Preparation is a proposed agency workflow. Both include illustrative examples and a page-owned content index.
 
 AI and data readiness provides a supporting assessment method at `/case-studies/ai-data-readiness/`. Use-case pages adapt the legacy interview learning loop, agency acquisition and delivery methods, and public landscape research; examples remain illustrative.
+
+<!-- Temporary preview gate verification. -->
