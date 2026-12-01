@@ -2,6 +2,12 @@
 
 Replay two saved reviews of a fictional Atlas briefing and see how an accepted finding carries into the next version. Use Python 3.12 with pip and Git. The example uses bundled fixtures and makes zero model calls.
 
+In the first saved review, the reviewer flags a missing prerequisite: the draft mentions the payment-service load test and omits the rollback rehearsal. The revised briefing reads:
+
+> Atlas release requires a passing payment-service load test and a completed rollback rehearsal.
+
+The second review finds both prerequisites in the briefing. The owner still decides whether to deliver that briefing.
+
 Clone the public harness repository and check out the pinned commit. Run these commands from the directory where you want the checkout:
 
 ```bash

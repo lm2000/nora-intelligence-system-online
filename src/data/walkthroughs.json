@@ -156,7 +156,7 @@
       "id": "activate-verify",
       "title": "Activate and Verify",
       "description": "Switch the active release and check answers.",
-      "detail": "The operator explicitly activates the verified Retrieval release selection. Finally, check answers and conversation reload before accepting the update. A failed check leaves the update incomplete.",
+      "detail": "Ask “What still blocks the Atlas release?” With checklist revision A active, the answer is “The load test and rollback rehearsal remain.” Revision B records that the test passed. After activating the release containing B, search for the changed passage and read it back.",
       "source": {
         "path": "docs/workflows/ingestion/knowledge-base-update-checklist.md",
         "heading": ""
@@ -164,7 +164,7 @@
       "summary": {
         "input": "The verified collection and matching prepared documents.",
         "operation": "Explicitly activate the release, then check answers and conversation reload.",
-        "result": "Accept the update only if checks pass; otherwise keep it incomplete."
+        "result": "With evidence from revision B, the same question yields “Only the rollback rehearsal remains.” A failed check leaves the update incomplete."
       }
     }
   ]
