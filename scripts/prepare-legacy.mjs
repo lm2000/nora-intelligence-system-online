@@ -52,7 +52,20 @@ function resolveLocal(htmlPath, url) {
 function isActiveBasePath(p) {
   return p.startsWith('/architecture/') || p.startsWith('/decisions/') || p.startsWith('/walkthroughs/') || p.startsWith('/validation/') || p.startsWith('/reproduce/');
 }
-function transformAttr(attr, q, p) {
+// The agency case study predates the dedicated value, foundation and use-case pages.
+const agencyNavigation = new Map([
+  ['../index.html#home', '/archive/'],
+  ['../index.html#value', '/archive/business-value/'],
+  ['../index.html#foundation', '/archive/foundation/'],
+  ['../index.html#use-cases', '/use-cases/'],
+  ['../index.html#partnership', '/use-cases/#workflow-contact'],
+]);
+
+function transformAttr(attr, q, p, file) {
+  if (p.startsWith('#')) return `${attr}=${q}${p}${q}`;
+  if (file === 'use-cases/boutique-marketing-agency.html' && attr === 'href' && agencyNavigation.has(p)) {
+    return `href=${q}${BASE_PREFIX}${agencyNavigation.get(p)}${q}`;
+  }
   if (/^(https?:|mailto:|tel:|data:|\/\/)/i.test(p)) return `${attr}=${q}${p}${q}`;
   let raw = p.split('#')[0].split('?')[0];
   let hash = p.includes('#') ? '#' + p.split('#')[1] : '';
@@ -128,7 +141,7 @@ for (const file of files) {
         return m;
       });
 
-      html = html.replace(/(href|src)\s*=\s*(["'])([^"']*)\2/gi, (_match, attr, q, p) => transformAttr(attr, q, p));
+      html = html.replace(/(href|src)\s*=\s*(["'])([^"']*)\2/gi, (_match, attr, q, p) => transformAttr(attr, q, p, file));
 
       const notice = '<div style="padding:1rem;background:#eee;border-bottom:1px solid #ccc;font-size:0.9rem;">Archived historical content. <a href="' + BASE_PREFIX + '/">View current homepage</a>.</div>';
       html = html.replace(/<body([^>]*)>/i, `<body$1>${notice}`);
