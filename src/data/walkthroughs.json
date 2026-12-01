@@ -159,7 +159,8 @@
       "detail": "Ask “What still blocks the Atlas release?” With checklist revision A active, the answer is “The load test and rollback rehearsal remain.” Revision B records that the test passed. After activating the release containing B, search for the changed passage and read it back.",
       "source": {
         "path": "docs/workflows/ingestion/knowledge-base-update-checklist.md",
-        "heading": ""
+        "commit": "7df969f066a2fde8ac68048a83b0577ccf71d716",
+        "heading": "Which revision can Retrieval use?"
       },
       "summary": {
         "input": "The verified collection and matching prepared documents.",

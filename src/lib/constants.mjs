@@ -31,10 +31,10 @@ export const SITE_NAME = 'Nora SuperIntelligence Lab';
 export const SOURCE_COMMIT = '1f44e9accce179f1b9a812489fff0c61410b871b';
 export const SOURCE_REPO = 'lm2000/nora-ai-knowledge-agent-harness-public';
 
-export function sourceUrl(path, heading = '') {
+export function sourceUrl(path, heading = '', commit = SOURCE_COMMIT) {
   const cleanPath = path.replace(/^\/+/, '');
   const encodedPath = cleanPath.split('/').map(seg => encodeURIComponent(decodeURIComponent(seg))).join('/');
-  let url = `https://github.com/${SOURCE_REPO}/blob/${SOURCE_COMMIT}/${encodedPath}`;
+  let url = `https://github.com/${SOURCE_REPO}/blob/${commit}/${encodedPath}`;
   if (heading) {
     const slug = heading
       .toLowerCase()

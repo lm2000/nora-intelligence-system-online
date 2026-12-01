@@ -394,7 +394,7 @@ const focusMap: Record<string, string> = {
 
       const src = step.source;
       if (src && src.path) {
-        state.sourceEl.href = sourceUrl(src.path, src.heading || '');
+        state.sourceEl.href = sourceUrl(src.path, src.heading || '', src.commit);
         state.sourceEl.textContent = `View source: ${src.heading || src.path}`;
         state.sourceEl.style.display = '';
       } else {
