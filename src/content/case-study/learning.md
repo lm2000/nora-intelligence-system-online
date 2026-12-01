@@ -109,6 +109,6 @@ The current Architecture, Decisions and Reproduce pages use the [updated public 
 <h2 id="further-reading" data-index-label="Further reading">Further reading</h2>
 
 
-The method borrows from public writing, as inspiration, not project evidence: AWS on the [ADR process](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html), Anthropic on [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents), and Simon Willison on [using LLMs for code](https://simonwillison.net/2025/Mar/11/using-llms-for-code/).
+The method borrows from public writing, as inspiration, not project evidence: AWS on the [ADR process](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html), Anthropic on [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents), and Simon Willison on [using LLMs for code](https://simonwillison.net/2025/Mar/11/using-llms-for-code/).
 
 The primary [LangGraph persistence reference](https://docs.langchain.com/oss/python/langgraph/persistence) explains checkpoints; NIS implementation claims come from its own code and receipts. Anthropic’s article and Willison’s account are historical editorial examples, not evidence of NIS outcomes.
