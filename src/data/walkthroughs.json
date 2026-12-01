@@ -129,11 +129,11 @@
       "id": "assemble",
       "title": "Assemble",
       "description": "Combine stored knowledge with new delta documents.",
-      "detail": "To add documents without losing stored knowledge, prepare and embed a delta first. Assembly merges the immutable complete base with the delta into a new self-contained bundle. In the verified example, the base contained Atlas (a.md) and the delta contained Borealis (b.md). The merged bundle contained both documents and their existing vectors. Both inputs remained unchanged.",
+      "detail": "To add documents without losing stored knowledge, prepare and embed a delta first. Assembly merges the immutable complete base with the delta into a new self-contained bundle. In the verified example, the base contained Atlas (a.md) and the delta contained Borealis (b.md). The merged bundle contained both documents and their existing vectors. Both inputs remained unchanged. An exact duplicate of Atlas was retained once and added zero chunks. Conflicting point identities, chunk inventories or vectors stopped assembly before it published a merged bundle.",
       "source": {
         "path": "docs/evaluation/VALIDATION.md",
-        "commit": "44ebdea889ee6fc3169fbc91fd7275ea13cda76a",
-        "heading": "Assembly, import and activation"
+        "commit": "0e0245a342dfd44559da9a3f4e33073f7783c765",
+        "heading": "Rollback, integrity and assembly conflicts"
       },
       "summary": {
         "input": "An immutable complete base and an embedded document delta.",
@@ -145,11 +145,11 @@
       "id": "import",
       "title": "Import",
       "description": "Verify and load the embedded bundle into Qdrant.",
-      "detail": "Import verifies point identity and counts against the document manifest, loads a fresh Qdrant collection and writes job-import.json. In a local test, a simulated Qdrant connection failure stopped the second update and left the first release active. Separate activation checks rejected a missing import record and an import record with no collection named in coverage. Recovery from a partially written import remains unverified.",
+      "detail": "Import verifies point identity and counts against the document manifest, loads a fresh Qdrant collection and writes job-import.json. In a local test, a simulated Qdrant connection failure stopped the second update and left the first release active. Separate activation checks rejected a missing import record and an import record with no collection named in coverage. Changing the text of an existing Qdrant point caused bundle verification to report a metadata error. Later, reading a modified prepared file by its original content hash raised a checksum error. Recovery from a partially written import remains unverified.",
       "source": {
         "path": "docs/evaluation/VALIDATION.md",
-        "commit": "44ebdea889ee6fc3169fbc91fd7275ea13cda76a",
-        "heading": "Assembly, import and activation"
+        "commit": "0e0245a342dfd44559da9a3f4e33073f7783c765",
+        "heading": "Rollback, integrity and assembly conflicts"
       },
       "summary": {
         "input": "The embedded bundle and its matching document manifest.",
@@ -161,11 +161,11 @@
       "id": "activate-verify",
       "title": "Activate and Verify",
       "description": "Switch the active release and check answers.",
-      "detail": "Ask “What still blocks the Atlas release?” With checklist revision A active, the answer is “The load test and rollback rehearsal remain.” Revision B records that the test passed. Import alone leaves Retrieval on A. With a literal release-directory pin, point the deployment overlay at the verified release containing B and recreate only Retrieval. Once Retrieval serves B’s prepared text and matching collection, search for the changed passage and read it back.",
+      "detail": "Ask “What still blocks the Atlas release?” With checklist revision A active, the answer is “The load test and rollback rehearsal remain.” Revision B records that the test passed. Import alone leaves Retrieval on A. With a literal release-directory pin, point the deployment overlay at the verified release containing B and recreate only Retrieval. Once Retrieval serves B’s prepared text and matching collection, search for the changed passage and read it back. If verification fails, local rollback uses activation history to return the active path from B to A. For a service pinned to B, restore the deployment pin to A, recreate only Retrieval, then search and read a known passage from A.",
       "source": {
-        "path": "docs/workflows/ingestion/knowledge-base-update-checklist.md",
-        "commit": "7df969f066a2fde8ac68048a83b0577ccf71d716",
-        "heading": "Which revision can Retrieval use?"
+        "path": "docs/evaluation/VALIDATION.md",
+        "commit": "0e0245a342dfd44559da9a3f4e33073f7783c765",
+        "heading": "Rollback, integrity and assembly conflicts"
       },
       "summary": {
         "input": "The verified collection and matching prepared documents.",
