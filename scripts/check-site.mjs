@@ -33,6 +33,22 @@ function stripBase(p) {
 }
 
 const origin = 'https://nora-intelligence-system.com';
+const { redirects } = JSON.parse(fs.readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+const redirectTargets = new Map(redirects.map(({ source, destination }) => [source, destination]));
+
+function followRedirects(url) {
+  const visited = new Set();
+  while (url.origin === origin && redirectTargets.has(url.pathname)) {
+    if (visited.has(url.pathname)) throw new Error(`Redirect loop at ${url.pathname}`);
+    visited.add(url.pathname);
+    const destination = redirectTargets.get(url.pathname);
+    const next = new URL(destination, url);
+    if (!destination.includes('#')) next.hash = url.hash;
+    url = next;
+  }
+  return url;
+}
+
 const htmlFiles = walk(outDir);
 const documents = new Map();
 const errors = [];
@@ -69,10 +85,13 @@ for (const [file, { links }] of documents) {
     try {
       url = new URL(value, page);
       if (url.origin !== origin) continue;
-      pathname = stripBase(decodeURIComponent(url.pathname));
+      url.pathname = stripBase(url.pathname);
+      if (navigation) url = followRedirects(url);
+      if (url.origin !== origin) continue;
+      pathname = decodeURIComponent(url.pathname);
       fragment = decodeURIComponent(url.hash.slice(1));
-    } catch {
-      errors.push(`Invalid URL ${value} from ${from}`);
+    } catch (error) {
+      errors.push(`Invalid URL ${value} from ${from}: ${error.message}`);
       continue;
     }
     let target = path.join(outDir, pathname);
