@@ -34,15 +34,15 @@
       "id": "bounded-reasoning",
       "title": "Bounded Reasoning",
       "description": "Agent reads documents and generates an answer.",
-      "detail": "Within bounded retrieval and logical model-call budgets, the coordinator can delegate focused work and request supporting source reads. It combines returned results with the evidence to produce a supported answer or identify a gap.",
+      "detail": "Within bounded retrieval and logical model-call budgets, the coordinator can delegate focused work and request supporting source reads. The fictional Atlas release plan names the prerequisites and gives a planned release date. It gives no estimate of elapsed time.",
       "source": {
-        "path": "docs/agents/README.md",
-        "heading": "Answer behavior"
+        "path": "examples/documents/atlas-plan.md",
+        "heading": "Atlas release plan"
       },
       "summary": {
-        "input": "The question, retrieved evidence and request budgets.",
+        "input": "“What still blocks the Atlas release, and how long will the release take?”",
         "operation": "Reason over the evidence within the retrieval and model-call limits.",
-        "result": "A draft answer identifies the supported blockers or an evidence gap."
+        "result": "Illustrative answer: “The load test and rollback rehearsal remain. The plan gives no release duration.”"
       }
     },
     {

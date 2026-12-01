@@ -32,6 +32,12 @@ The table keeps the environment, observed result, and qualification together.
       <td><span class="evidence-label">Result</span>Preparation, server import, and correct Atlas release answers passed. PostgreSQL and Coordination restart preserved existing message IDs; a custom-format dump restored the same four messages.</td>
       <td><span class="evidence-label">Limits and source</span>Checkpoint persistence does not establish clean-target restoration, crash behavior, or exactly-once effects. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/10bd370c711afabdfc7b23b516911c31ff58bcb4/evaluation/VALIDATION.md">Pinned validation source</a></td>
     </tr>
+    <tr id="clean-retrieval-smoke">
+      <th scope="row">Clean-checkout retrieval smoke test</th>
+      <td><span class="evidence-label">Scope</span>Public commit <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/commit/7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053"><code>7ea9e49</code></a>, pinned BGE, embedded Qdrant and loopback MCP.</td>
+      <td><span class="evidence-label">Result</span>All three labeled questions returned the expected document first. Hit@1, Hit@5 and MRR@5 were 1.0. Direct reads passed.</td>
+      <td><span class="evidence-label">Limits and source</span>Three fictional documents. No answer model ran. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/d5106e62b7d97847e1a2296e1ea5f9b3c485e922/docs/evaluation/VALIDATION.md#clean-checkout-retrieval-smoke-test">Recorded smoke result</a> · <a href="../reproduce/#boundaries-and-recovery">Run the retrieval check</a>.</td>
+    </tr>
     <tr id="synthetic-retrieval-checks">
       <th scope="row">Contract and retrieval fixture checks</th>
       <td><span class="evidence-label">Scope</span>Python contract suite, deterministic model double, in-memory checkpointer, real MCP server, and a separate real-BGE smoke test over three fictional documents.</td>
