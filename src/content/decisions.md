@@ -22,6 +22,8 @@ See [Architecture](../architecture/#system-map) for the component boundaries.
 
 **Example.** A user asks for the SLA in the *Manual ingestion* guide. When automatic search finds the guide and automatic read opens it, one of the three retrieval calls remains. In the [verified example](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/7fca6f552b587900a3cdc517dce8d85cb630e321/docs/agents/README.md#answer-behavior), the model requests two more searches together. Only the first reaches Retrieval. The next turn gets a fresh budget, even in the same conversation.
 
+With deterministic model doubles, the selector switched models when the first failed before output. After one streamed chunk, it propagated the error and never called the second model. [Pinned selector check](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/f27101cb7f0229245383e1ff4ddc33bff0d4d60f/docs/evaluation/VALIDATION.md#provider-failure-before-and-after-output).
+
 **Why.** Explicit limits bound tool and model work. One coordinator owns execution and the conversation lifecycle without an additional outer agent loop.
 
 **Tradeoff.** A finite allowance limits retrieval and correction, so incomplete evidence and failures must remain explicit. Route selection does not itself establish provider parity, savings or answer quality. [Validation](../validation/) records checks and their limits.

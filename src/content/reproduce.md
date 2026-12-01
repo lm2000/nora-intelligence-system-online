@@ -40,25 +40,22 @@ Read the revised briefing in `.private/atlas-review-cycle/revision/artifact.json
 
 <h2 id="example" data-index-label="Setup">Prerequisites</h2>
 
-Use Python 3.12, Node.js 22.22 or newer, pnpm 12.8.1, Conda and Make. Development validation needs no inference credential or private corpus.
+Use Python 3.12, Node.js 22.22 or newer, pnpm 12.8.1, Git and Make. Development validation needs no inference credential or private corpus.
 
 <h2 id="approach-and-tradeoffs" data-index-label="Commands">Run the source checks</h2>
 
-Use the public repository cloned above. The published suite counts come from commit `7ea9e49`. If you just ran the Atlas replay, run `deactivate` to leave its virtual environment before switching revisions.
-
-From the repository root, create and activate the Conda environment, install the locked dependencies, and run validation:
+Start in a fresh shell in the directory where you want the checkout. Install Git, Python 3.12 with pip, Make, Node.js 22.22 or newer and pnpm 12.8.1.
 
 ```bash
+git clone https://github.com/lm2000/nora-ai-knowledge-agent-harness-public.git nora-source-checks
+cd nora-source-checks
 git checkout 7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053
-conda create -n nora-ai python=3.12 pip
-conda run -n nora-ai python -m pip install -c requirements.lock -e '.[server,gcs,dev]'
-conda activate nora-ai
-python -c 'import sys; print(sys.executable)'
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -c requirements.lock -e '.[server,gcs,dev]'
 pnpm --dir ui install --frozen-lockfile
 make validate
 ```
-
-The printed Python path should be inside the `nora-ai` Conda environment. Keep that environment active for Python commands; use pnpm for Node and UI packages. If you also run the optional retrieval check below, keep this environment active until it finishes.
 
 <h2 id="boundaries-and-recovery" data-index-label="Expected result">Expected results and limits</h2>
 
@@ -66,23 +63,28 @@ The printed Python path should be inside the `nora-ai` Conda environment. Keep t
 
 <h3 id="retrieval-smoke">Run the retrieval smoke test</h3>
 
-For the optional real-BGE retrieval check, stay on `7ea9e49` in the active Conda environment. Run these commands from the repository root:
+Start in a fresh shell with Git, Python 3.12 and pip. If you just completed the source checks, keep that checkout and environment and begin at the pip install command.
 
 ```bash
-python -m pip install -c requirements.lock -e '.[embeddings]'
+git clone https://github.com/lm2000/nora-ai-knowledge-agent-harness-public.git nora-retrieval-check
+cd nora-retrieval-check
+git checkout 7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -c requirements.lock -e '.[server,embeddings]'
 nora cache-model
 python scripts/synthetic_smoke.py --model-path .runtime/models/bge
 ```
 
 The model directory must be new. Downloading the pinned public model requires internet access; the smoke test then uses the local cache. It checks three fictional documents through a temporary Qdrant index and loopback MCP server, cleans up temporary state, and does not call an answer model or start PostgreSQL or Docker.
 
-In the [clean-checkout retrieval run](../validation/#clean-retrieval-smoke), the JSON reported `documents: 3`, `retrieval.count: 3` and `pass: true`. Each entry in `retrieval.queries` had `rank: 1`: the expected document came first for all three labeled questions. The test stops at retrieval and direct reads. Run `conda deactivate` when finished.
+In the [clean-checkout retrieval run](../validation/#clean-retrieval-smoke), the JSON reported `documents: 3`, `retrieval.count: 3` and `pass: true`. Each entry in `retrieval.queries` had `rank: 1`: the expected document came first for all three labeled questions. The test stops at retrieval and direct reads. Run `deactivate` when finished.
 
 These checks do not deploy the application or establish representative answer quality. For application startup, optional conversion and browser acceptance, follow the [setup guide](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053/docs/setup/README.md).
 
 <h2 id="browser-acceptance" data-index-label="Browser acceptance">Check conversation continuity in the browser</h2>
 
-Use a fresh directory and a Python 3.12 virtual environment. From the directory where you want the checkout, run:
+Start in a fresh shell with Git, Python 3.12 with pip, Node.js 22.22 or newer and pnpm 12.8.1. From the directory where you want the checkout, run:
 
 ```bash
 git clone https://github.com/lm2000/nora-ai-knowledge-agent-harness-public.git nora-browser-check
@@ -100,4 +102,4 @@ Alternatively, set `NIS_BROWSER_EXECUTABLE` to your installed Chrome executable 
 
 <h2 id="reference">Reference</h2>
 
-[Development setup](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053/docs/setup/README.md#install-for-development) · [Validation record](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053/docs/evaluation/VALIDATION.md)
+[Development setup](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053/docs/setup/README.md#install-for-development) · [Validation record](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/f27101cb7f0229245383e1ff4ddc33bff0d4d60f/docs/evaluation/VALIDATION.md#validation-index)
