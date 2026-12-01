@@ -129,25 +129,27 @@
       "id": "assemble",
       "title": "Assemble",
       "description": "Combine stored knowledge with new delta documents.",
-      "detail": "To add documents without losing stored knowledge, prepare and embed a delta first. Assembly merges the immutable complete base with the delta into a new self-contained bundle.",
+      "detail": "To add documents without losing stored knowledge, prepare and embed a delta first. Assembly merges the immutable complete base with the delta into a new self-contained bundle. In the verified example, the base contained Atlas (a.md) and the delta contained Borealis (b.md). The merged bundle contained both documents and their existing vectors. Both inputs remained unchanged.",
       "source": {
-        "path": "docs/workflows/ingestion/README.md",
-        "heading": "Add documents while retaining an existing bundle"
+        "path": "docs/evaluation/VALIDATION.md",
+        "commit": "44ebdea889ee6fc3169fbc91fd7275ea13cda76a",
+        "heading": "Assembly, import and activation"
       },
       "summary": {
         "input": "An immutable complete base and an embedded document delta.",
         "operation": "Merge the base and delta without dropping stored knowledge.",
-        "result": "A new, self-contained knowledge bundle."
+        "result": "Two documents in the example bundle, one added, zero chunks re-encoded. The bundle is still inactive."
       }
     },
     {
       "id": "import",
       "title": "Import",
       "description": "Verify and load the embedded bundle into Qdrant.",
-      "detail": "Import independently verifies point identity and counts against the matching document manifest. It creates a fresh Qdrant collection and job-import.json; interrupted-run recovery remains unverified.",
+      "detail": "Import verifies point identity and counts against the document manifest, loads a fresh Qdrant collection and writes job-import.json. In a local test, a simulated Qdrant connection failure stopped the second update and left the first release active. Separate activation checks rejected a missing import record and an import record with no collection named in coverage. Recovery from a partially written import remains unverified.",
       "source": {
-        "path": "docs/workflows/ingestion/README.md",
-        "heading": "Ingestion stages"
+        "path": "docs/evaluation/VALIDATION.md",
+        "commit": "44ebdea889ee6fc3169fbc91fd7275ea13cda76a",
+        "heading": "Assembly, import and activation"
       },
       "summary": {
         "input": "The embedded bundle and its matching document manifest.",
@@ -159,7 +161,7 @@
       "id": "activate-verify",
       "title": "Activate and Verify",
       "description": "Switch the active release and check answers.",
-      "detail": "Ask “What still blocks the Atlas release?” With checklist revision A active, the answer is “The load test and rollback rehearsal remain.” Revision B records that the test passed. After activating the release containing B, search for the changed passage and read it back.",
+      "detail": "Ask “What still blocks the Atlas release?” With checklist revision A active, the answer is “The load test and rollback rehearsal remain.” Revision B records that the test passed. Import alone leaves Retrieval on A. With a literal release-directory pin, point the deployment overlay at the verified release containing B and recreate only Retrieval. Once Retrieval serves B’s prepared text and matching collection, search for the changed passage and read it back.",
       "source": {
         "path": "docs/workflows/ingestion/knowledge-base-update-checklist.md",
         "commit": "7df969f066a2fde8ac68048a83b0577ccf71d716",
@@ -167,7 +169,7 @@
       },
       "summary": {
         "input": "The verified collection and matching prepared documents.",
-        "operation": "Explicitly activate the release, then check answers and conversation reload.",
+        "operation": "Activate using the configured release pin, local current symlink or GCS pointer. Search for the revised passage, read it back, then check answers and conversation reload.",
         "result": "With evidence from revision B, the same question yields “Only the rollback rehearsal remains.” A failed check leaves the update incomplete."
       }
     }
