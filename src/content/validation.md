@@ -42,7 +42,13 @@ The table keeps the environment, observed result, and qualification together.
       <th scope="row">Clean-checkout retrieval smoke test</th>
       <td><span class="evidence-label">Scope</span>Public commit <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/commit/7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053"><code>7ea9e49</code></a>, pinned BGE, embedded Qdrant and loopback MCP.</td>
       <td><span class="evidence-label">Result</span>All three labeled questions returned the expected document first. Hit@1, Hit@5 and MRR@5 were 1.0. Direct reads passed.</td>
-      <td><span class="evidence-label">Limits and source</span>Three fictional documents. No answer model ran. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/d5106e62b7d97847e1a2296e1ea5f9b3c485e922/docs/evaluation/VALIDATION.md#clean-checkout-retrieval-smoke-test">Recorded smoke result</a> · <a href="../reproduce/#boundaries-and-recovery">Run the retrieval check</a>.</td>
+      <td><span class="evidence-label">Limits and source</span>Three fictional documents. No answer model ran. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/d5106e62b7d97847e1a2296e1ea5f9b3c485e922/docs/evaluation/VALIDATION.md#clean-checkout-retrieval-smoke-test">Recorded smoke result</a> · <a href="../reproduce/#retrieval-smoke">Run the retrieval check</a>.</td>
+    </tr>
+    <tr id="provider-failure">
+      <th scope="row">Model selector after provider failure</th>
+      <td><span class="evidence-label">Scope</span>Two deterministic model doubles at public commit <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/commit/d5106e62b7d97847e1a2296e1ea5f9b3c485e922"><code>d5106e6</code></a>.</td>
+      <td><span class="evidence-label">Result</span>Both tests passed. Before output, the selector called each model once and returned the second model’s reply. After one streamed chunk, the caller received a <code>RuntimeError</code> and the second model received zero calls.</td>
+      <td><span class="evidence-label">Limits and source</span>These tests exercise the application selector. Live provider availability and gateway retries are outside their scope. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/f27101cb7f0229245383e1ff4ddc33bff0d4d60f/docs/evaluation/VALIDATION.md#provider-failure-before-and-after-output">Recorded failure checks</a>.</td>
     </tr>
     <tr id="synthetic-retrieval-checks">
       <th scope="row">Contract and retrieval fixture checks</th>

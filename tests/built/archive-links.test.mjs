@@ -68,3 +68,14 @@ test('checker validates fragments on the redirect destination, including missing
   fs.appendFileSync(destination, id);
   check(1, /found 2 in architecture\/index\.html/);
 });
+
+test('Validation run links open the corresponding Reproduce instructions', () => {
+  const links = pageLinks('dist/validation/index.html', new URL('validation/', root));
+  for (const [label, section] of [
+    ['Run the replay', 'atlas-replay'],
+    ['Run the retrieval check', 'retrieval-smoke'],
+    ['Run the check', 'browser-acceptance'],
+  ]) {
+    assert.equal(links.get(label), new URL('reproduce/#' + section, root).href, label);
+  }
+});

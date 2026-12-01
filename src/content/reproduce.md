@@ -7,6 +7,8 @@
 | [Do the source checks pass?](#approach-and-tradeoffs) | `7ea9e49` | `make validate` exits successfully. |
 | [Can the browser restore a conversation after reload?](#browser-acceptance) | `d5106e6` | The prior reply reappears under the same conversation ID. |
 
+All four routes passed from separate fresh checkouts on December 1, 2026. [Recorded results and environment](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/ad11ec43e8d9d6f7d750d6c7114b6738f718c772/docs/evaluation/VALIDATION.md#four-standalone-reproduce-routes).
+
 <h2 id="atlas-replay" data-index-label="Atlas replay">Run the Atlas review replay</h2>
 
 Replay two saved reviews of a fictional Atlas briefing and see how an accepted finding carries into the next version. Use Python 3.12 with pip and Git. The example uses bundled fixtures and makes zero model calls.
