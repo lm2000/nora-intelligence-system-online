@@ -19,14 +19,15 @@
       "id": "grounding",
       "title": "Grounding",
       "description": "Coordination initiates an automatic knowledge search.",
-      "detail": "The AI Coordinator calls Retrieval MCP for grounding. Retrieval owns query encoding through shared BGE, searches the matching Qdrant index using dense and lexical signals, and reads prepared source text. Knowledge stays outside the context window until relevant evidence is needed.",
+      "detail": "The AI Coordinator calls Retrieval MCP for grounding. Retrieval owns query encoding through shared BGE, searches the matching Qdrant index using dense and lexical signals, and reads prepared source text. Suppose search finds the Atlas document in release A and the operator activates B before read. The read uses the release pin from search: it returns the passage from A while A remains available, or a tool error if A is unavailable. Even when B contains the same document ID, its passage cannot satisfy a read pinned to A.",
       "source": {
-        "path": "docs/agents/README.md",
-        "heading": "Answer behavior"
+        "path": "README.md",
+        "commit": "dae206de9ca2681ad32fb3e4cd20858a5af34dfa",
+        "heading": "Engineering note: Keeping search and read on the same corpus release"
       },
       "summary": {
         "input": "The Atlas question and the active knowledge release.",
-        "operation": "Search the matching index and read relevant source passages.",
+        "operation": "Search the matching index and carry its release pin into the passage read.",
         "result": "Evidence identifies the pending load test and rollback rehearsal."
       }
     },
@@ -64,15 +65,16 @@
       "id": "checkpoint-continuation",
       "title": "Checkpoint Continuation",
       "description": "Conversation state is saved to PostgreSQL.",
-      "detail": "The official LangGraph PostgreSQL checkpointer stores the turn state using stable thread identifiers. Browser history and checkpoints remain separate stores; persistence does not prove exactly-once effects.",
+      "detail": "The official LangGraph PostgreSQL checkpointer stores the turn state using stable thread identifiers. A separate browser acceptance run used an in-memory checkpointer. The user introduced cedar and asked “What was my topic?” in the same chat. Reload restored the last reply and the same conversation ID. A new maple chat received a different ID.",
       "source": {
-        "path": "docs/architecture/architecture-concept.md",
-        "heading": "Storage, deployment and evidence"
+        "path": "docs/evaluation/VALIDATION.md",
+        "commit": "dae206de9ca2681ad32fb3e4cd20858a5af34dfa",
+        "heading": "Clean-checkout browser acceptance"
       },
       "summary": {
         "input": "The completed turn and its stable conversation ID.",
         "operation": "Save the turn through the LangGraph PostgreSQL checkpointer.",
-        "result": "A follow-up can continue the conversation using the same ID."
+        "result": "Browser check: the cedar follow-up appeared again after reload under the original conversation ID."
       }
     }
   ],
