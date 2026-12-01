@@ -28,6 +28,7 @@ import { href, sourceUrl } from '../lib/constants.mjs';
 
     <h2 id="artifact-review" data-index-label="Evaluate and revise">Two review loops, one final human approval</h2>
     <p>Freeze the artifact, source evidence, task brief and judge versions. The AI Coordinator selects the relevant judges, dispatches evaluations and aggregates the returned findings while retaining each role’s evidence and reasoning.</p>
+    <p>In the <a href={href('/reproduce/#atlas-replay')}>runnable Atlas example</a>, the CLI replays two saved reviews, applies the accepted finding and leaves delivery to the owner.</p>
     <div class="workflow-diagram"><Diagram showTitle={false} showMobileSummary={false} title="Artifact evaluation and feedback" previewSrc="/diagrams/artifact-review-flow-preview.svg" htmlUrl="/diagrams/artifact-review-flow.html" alt="The AI Coordinator collects Harbor Hub and Hugging Face feedback. Synthetic Owner scoring drives an inner revision loop; Real Owner approval or changes drive the outer loop." /></div>
     <ol>
       <li><strong>Synthetic Owner review:</strong> score the artifact and recommend accept or reject. Below the configured threshold, revise the artifact and brief, then evaluate again.</li>

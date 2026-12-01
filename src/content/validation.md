@@ -17,8 +17,14 @@ The table keeps the environment, observed result, and qualification together.
     <tr id="local-source-checks">
       <th scope="row">Published source checks</th>
       <td><span class="evidence-label">Scope</span>The public snapshot checked locally and independently in GitHub Actions. Ingestion regression checks cover filename collisions, failed conversions, extraction completeness and the host tokenizer handoff.</td>
-      <td><span class="evidence-label">Result</span>332 Python tests passed, 8 skipped, and 11 subtests passed. Five UI server-boundary tests, TypeScript, the production UI build, lint/format and shell checks passed. Documentation checks covered 53 documents, 572 links and 16 diagram pairs; the 203-file release check and Python package build also passed.</td>
+      <td><span class="evidence-label">Result</span>At <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/commit/7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053"><code>7ea9e49</code></a>, 332 Python tests passed, 8 skipped, and 11 subtests passed. Five UI server-boundary tests, TypeScript, the production UI build, lint/format and shell checks passed. Documentation checks covered 53 documents, 572 links and 16 diagram pairs; the 203-file release check and Python package build also passed.</td>
       <td><span class="evidence-label">Limits and source</span>Three dependency deprecation warnings remain. The host ingestion check uses a tokenizer double, simulated HTTP embedding responses and an in-memory index. It does not establish live ingestion or answer quality. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/actions/runs/41003452322">Public snapshot CI results</a> · <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053/docs/evaluation/VALIDATION.md">Ingestion repair and source-tree evidence</a></td>
+    </tr>
+    <tr id="atlas-offline-replay">
+      <th scope="row">Atlas offline replay</th>
+      <td><span class="evidence-label">Scope</span>Clean checkout of public commit <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/commit/1f44e9accce179f1b9a812489fff0c61410b871b"><code>1f44e9a</code></a> in a fresh Python 3.12 environment.</td>
+      <td><span class="evidence-label">Result</span>Finding <code>F1</code> added the required rollback rehearsal to <code>atlas-v2</code>. The replay completed with <code>requires_owner_review</code>.</td>
+      <td><span class="evidence-label">Limits and source</span>Two saved reviews, zero model calls. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/c429da68fd9b36cb18ac69df0798db43eeaa592c/docs/evaluation/VALIDATION.md#atlas-offline-replay">Recorded replay result</a> · <a href="../reproduce/#atlas-replay">Run the replay</a>.</td>
     </tr>
     <tr id="isolated-container-checks">
       <th scope="row">Isolated container checks</th>
