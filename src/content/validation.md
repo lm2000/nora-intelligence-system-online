@@ -26,6 +26,12 @@ The table keeps the environment, observed result, and qualification together.
       <td><span class="evidence-label">Result</span>Finding <code>F1</code> added the required rollback rehearsal to <code>atlas-v2</code>. The replay completed with <code>requires_owner_review</code>.</td>
       <td><span class="evidence-label">Limits and source</span>Two saved reviews, zero model calls. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/c429da68fd9b36cb18ac69df0798db43eeaa592c/docs/evaluation/VALIDATION.md#atlas-offline-replay">Recorded replay result</a> · <a href="../reproduce/#atlas-replay">Run the replay</a>.</td>
     </tr>
+    <tr id="browser-acceptance">
+      <th scope="row">Browser conversation after reload</th>
+      <td><span class="evidence-label">Scope</span>Clean public checkout <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/commit/d5106e62b7d97847e1a2296e1ea5f9b3c485e922"><code>d5106e6</code></a>, Chrome, synthetic model and retrieval, in-memory checkpoints.</td>
+      <td><span class="evidence-label">Result</span>All 10 browser checks passed. Reload restored the cedar follow-up reply and the same conversation ID. A new maple chat received its own ID.</td>
+      <td><span class="evidence-label">Limits and source</span>The backend stayed running during history restoration. The next row covers service restart and PostgreSQL. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/dae206de9ca2681ad32fb3e4cd20858a5af34dfa/docs/evaluation/VALIDATION.md#clean-checkout-browser-acceptance">Recorded browser result</a> · <a href="../reproduce/#browser-acceptance">Run the check</a>.</td>
+    </tr>
     <tr id="isolated-container-checks">
       <th scope="row">Isolated container checks</th>
       <td><span class="evidence-label">Scope</span>Shared source in an isolated ARM Linux Compose project under Colima; synthetic fixtures; Python 3.12, Node.js 22.22, pinned PostgreSQL/Qdrant images, and Ollama Cloud <code>gpt-oss:20b</code>.</td>

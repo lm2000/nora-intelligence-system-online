@@ -11,7 +11,7 @@
 
 Replay two saved reviews of a fictional Atlas briefing and see how an accepted finding carries into the next version. Use Python 3.12 with pip and Git. The example uses bundled fixtures and makes zero model calls.
 
-In the first saved review, the reviewer flags a missing prerequisite: the draft mentions the payment-service load test and omits the rollback rehearsal. The revised briefing reads:
+In the first saved review, the reviewer flags a missing prerequisite: the draft mentions the payment-service load test and omits the rollback rehearsal. The example author supplied both drafts. The CLI records the accepted finding and the second draft from `packet-v2.json`. That draft reads:
 
 > Atlas release requires a passing payment-service load test and a completed rollback rehearsal.
 

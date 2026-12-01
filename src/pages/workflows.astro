@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import PageIndex from '../components/PageIndex.astro';
 import Diagram from '../components/Diagram.astro';
 import { href, sourceUrl } from '../lib/constants.mjs';
+const reviewGuideCommit = '6bbd27e32eddf76ee2877d407eaf24fbac922a88';
 ---
 <SiteLayout title="Workflows — Nora SuperIntelligence Lab" description="How the AI Coordinator connects knowledge, role-based evaluation and human approval." path="/workflows/">
   <article class="container content-page" data-supporting-page="workflows">
@@ -28,7 +29,7 @@ import { href, sourceUrl } from '../lib/constants.mjs';
 
     <h2 id="artifact-review" data-index-label="Evaluate and revise">Two review loops, one final human approval</h2>
     <p>Freeze the artifact, source evidence, task brief and judge versions. The AI Coordinator selects the relevant judges, dispatches evaluations and aggregates the returned findings while retaining each role’s evidence and reasoning.</p>
-    <p>In the <a href={href('/reproduce/#atlas-replay')}>runnable Atlas example</a>, the CLI replays two saved reviews, applies the accepted finding and leaves delivery to the owner.</p>
+    <p>In the <a href={href('/reproduce/#atlas-replay')}>runnable Atlas example</a>, the example author supplied both drafts. The reviewer flagged the missing rollback rehearsal, and the second draft includes it. The CLI records the supplied draft and the owner’s decisions.</p>
     <div class="workflow-diagram"><Diagram showTitle={false} showMobileSummary={false} title="Artifact evaluation and feedback" previewSrc="/diagrams/artifact-review-flow-preview.svg" htmlUrl="/diagrams/artifact-review-flow.html" alt="The AI Coordinator collects Harbor Hub and Hugging Face feedback. Synthetic Owner scoring drives an inner revision loop; Real Owner approval or changes drive the outer loop." /></div>
     <ol>
       <li><strong>Synthetic Owner review:</strong> score the artifact and recommend accept or reject. Below the configured threshold, revise the artifact and brief, then evaluate again.</li>
@@ -40,12 +41,13 @@ import { href, sourceUrl } from '../lib/constants.mjs';
     <h2 id="example" data-index-label="Atlas example">Atlas: a concrete revision</h2>
     <p>The fictional Atlas plan requires a passing load test and a completed rollback rehearsal. A draft briefing mentions only the load test.</p>
     <dl>
-      <dt>“Add the rollback rehearsal.”</dt><dd>Accept: it is an explicit source requirement. Add it to the next version.</dd>
+      <dt>“Add the rollback rehearsal.”</dt><dd>Accept: it is an explicit source requirement. The supplied second draft includes it.</dd>
       <dt>“Promise release will take five minutes.”</dt><dd>Reject: the source provides no duration. Keep the timing unknown.</dd>
       <dt>“Add an open-questions section.”</dt><dd>If the current version already has one, mark the suggestion already resolved.</dd>
     </dl>
+    <p>Each owner decision belongs to one saved review response. If a second review of the same draft uses F1 for a different finding, the CLI rejects the earlier decisions. <a href="https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/6bbd27e32eddf76ee2877d407eaf24fbac922a88/docs/evaluation/VALIDATION.md#owner-decisions-are-bound-to-one-review">See the verified example</a>.</p>
     <p><strong>Retrieval quality</strong> asks whether search and read found the right evidence. <strong>Artifact quality</strong> asks whether the output uses that evidence accurately and serves the task. Keep those evaluations separate.</p>
-    <p>The <a href={sourceUrl('docs/workflows/artifact-review/README.md', 'Local example')}>saved-review example</a> replays captured feedback and records explicit decisions without making model calls. <a href={href('/reproduce/#atlas-replay')}>Run the Atlas replay</a>. <a href={href('/validation/')}>Validation</a> separates those local contracts from live execution evidence. Explore the <a href={href('/architecture/')}>architecture</a>, follow a <a href={href('/walkthroughs/')}>knowledge walkthrough</a>, or read the <a href={sourceUrl('docs/workflows/artifact-review/README.md')}>artifact-review guide in the public harness</a>.</p>
+    <p>The <a href={sourceUrl('docs/workflows/artifact-review/README.md', 'Local example', reviewGuideCommit)}>saved-review example</a> replays captured feedback and records explicit decisions without making model calls. <a href={href('/reproduce/#atlas-replay')}>Run the Atlas replay</a>. <a href={href('/validation/')}>Validation</a> separates those local contracts from live execution evidence. Explore the <a href={href('/architecture/')}>architecture</a>, follow a <a href={href('/walkthroughs/')}>knowledge walkthrough</a>, or read the <a href={sourceUrl('docs/workflows/artifact-review/README.md', '', reviewGuideCommit)}>artifact-review guide in the public harness</a>.</p>
   </article>
 </SiteLayout>
 <style>
