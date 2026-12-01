@@ -52,7 +52,7 @@ OriginalIndex section jumps settle the destination dock state before measuring t
 
 Keep all three standalone Founders contact-group links (email, GitHub and LinkedIn) at least 44px tall, with the existing plain text-link styling and centered row alignment.
 
-Vercel is the only hosting platform. GitHub Actions validates pull requests and main; do not restore a Pages deployment workflow. Keep the Vercel Git integration enabled, main as its production branch and pnpm validate as its build command so tests, diagnostics, build and link checks gate every deployment. Use the same command locally.
+Vercel owns hosted website validation and deployment for branch previews and production. Keep the Vercel Git integration enabled, main as its production branch and pnpm validate as its build command so tests, diagnostics, build and link checks gate every deployment. Use the same command locally.
 
 
 ## Selected editorial overhaul

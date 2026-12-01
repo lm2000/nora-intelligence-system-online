@@ -23,9 +23,9 @@ node scripts/check-site.mjs
 
 ## Checks and deployment
 
-Vercel is the only host, at [nora-intelligence-system.com](https://nora-intelligence-system.com). GitHub stores the source and runs validation; GitHub Pages is disabled.
+Vercel is the only host, at [nora-intelligence-system.com](https://nora-intelligence-system.com). GitHub stores the source. Vercel runs validation for preview and production deployments.
 
-Run the same checks locally, in GitHub Actions and during the Vercel build:
+To run the Vercel build checks locally, use these commands from the repository root.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -36,10 +36,9 @@ pnpm validate
 
 The [link checker](scripts/check-site.mjs) follows the redirects in [vercel.json](vercel.json) before checking section links in the built HTML. For example, `/foundation/#system-map` redirects to `/architecture/#system-map`. Validation fails if the Architecture page has no matching target or has more than one. The error identifies the referring page and the destination file to inspect.
 
-- Pull requests to `main` run the **Website checks / Validate website** workflow. Vercel creates preview deployments for branches through its existing GitHub integration.
-- Merging or pushing to `main` runs the checks and starts a Vercel production build. Vercel runs `pnpm validate` independently, so production does not depend on a race with GitHub Actions.
+- Vercel creates branch previews through its GitHub integration.
+- Merging or pushing to `main` triggers a Vercel production build that runs `pnpm validate`.
 - Keep `main` as the Vercel project's production branch. The build/install settings and enabled Git deployments live in `vercel.json`.
-- No Vercel token is stored in GitHub Actions and no manual file upload is part of the normal release path. Keep the existing production deployment if validation or deployment fails.
 
 The site builds at the domain root. Historical Pages-era URLs in the preserved archive remain reference material, not a second hosting configuration.
 
