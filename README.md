@@ -36,8 +36,8 @@ pnpm validate
 
 The [link checker](scripts/check-site.mjs) follows the redirects in [vercel.json](vercel.json) before checking section links in the built HTML. For example, `/foundation/#system-map` redirects to `/architecture/#system-map`. Validation fails if the Architecture page has no matching target or has more than one. The error identifies the referring page and the destination file to inspect.
 
-- Vercel creates branch previews through its GitHub integration.
-- Merging or pushing to `main` triggers a Vercel production build that runs `pnpm validate`.
+- Submit changes to `main` through a pull request. Vercel builds a preview for the PR. GitHub allows the merge once the official Vercel app reports a successful `Vercel` check for the latest PR commit.
+- Merging the PR triggers a separate Vercel production build from `main`, which runs `pnpm validate` again.
 - Keep `main` as the Vercel project's production branch. The build/install settings and enabled Git deployments live in `vercel.json`.
 
 The site builds at the domain root. Historical Pages-era URLs in the preserved archive remain reference material, not a second hosting configuration.
