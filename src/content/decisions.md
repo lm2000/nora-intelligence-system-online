@@ -20,6 +20,8 @@ See [Architecture](../architecture/#system-map) for the component boundaries.
 
 **Choice.** A turn allows three retrieval calls including initial Grounding, four logical model calls, bounded provider retries, and one no-tool word-length repair within that model allowance. Source text is reference material rather than executable instructions. Simple, general, reasoning and specialized model routes select inference for each step; Ollama and Fireworks are backends, while DeepSeek is a model family.
 
+**Example.** A user asks for the SLA in the *Manual ingestion* guide. When automatic search finds the guide and automatic read opens it, one of the three retrieval calls remains. In the [verified example](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/7fca6f552b587900a3cdc517dce8d85cb630e321/docs/agents/README.md#answer-behavior), the model requests two more searches together. Only the first reaches Retrieval. The next turn gets a fresh budget, even in the same conversation.
+
 **Why.** Explicit limits bound tool and model work. One coordinator owns execution and the conversation lifecycle without an additional outer agent loop.
 
 **Tradeoff.** A finite allowance limits retrieval and correction, so incomplete evidence and failures must remain explicit. Route selection does not itself establish provider parity, savings or answer quality. [Validation](../validation/) records checks and their limits.

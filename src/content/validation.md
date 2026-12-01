@@ -60,6 +60,14 @@ The table keeps the environment, observed result, and qualification together.
 </table>
 </div>
 
+<h2 id="retrieval-scores" data-index-label="Retrieval scores">Why the retrieval scores differ</h2>
+
+- **3/3 at rank 1.** In the public smoke test, each question retrieved its expected document first from three fictional documents.
+- **5/6 in the top five.** In the historical 91-document development pilot, dense search plus BM25 found the expected document in the first five for five questions. Four ranked first.
+- **1/6 in the top five.** A private live repeat used six questions originating in that pilot against the full corpus with a different retrieval implementation. One expected document appeared in the top five, at rank one. The expected IDs and relevance labels still need review on that corpus.
+
+These fractions describe document ranking under different conditions. The [harness evaluation guide](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/7fca6f552b587900a3cdc517dce8d85cb630e321/docs/evaluation/README.md#reading-the-retrieval-scores) links each figure to its run and identifies the comparison that held the corpus and labels fixed.
+
 <h2 id="boundaries-and-recovery" data-index-label="Limits">Known limits and bounded follow-up</h2>
 
 The source checks do not establish representative retrieval or answer quality, calibrated judge scores, live Harbor Hub or Hugging Face review, full clean-target recovery, or acceptance on other hosts. Enterprise shared memory, Kubernetes/SSO, commercial scale, and measured customer AI latency are outside this evidence. The earlier container and model checks retain their own narrower scope; consult the [deployment record](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/7ea9e4915f4e1ad446aeaf077ccbbbfc1aa2d053/docs/setup/private-deployment/STATUS.md) for recorded installation outcomes.
