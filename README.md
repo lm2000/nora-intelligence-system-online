@@ -34,6 +34,8 @@ pnpm validate
 
 `validate` runs tests, Astro/TypeScript diagnostics, the production build and local link checks. A failure stops the command and blocks the Vercel deployment from becoming ready.
 
+The [link checker](scripts/check-site.mjs) follows the redirects in [vercel.json](vercel.json) before checking section links in the built HTML. For example, `/foundation/#system-map` redirects to `/architecture/#system-map`. Validation fails if the Architecture page has no matching target or has more than one. The error identifies the referring page and the destination file to inspect.
+
 - Pull requests to `main` run the **Website checks / Validate website** workflow. Vercel creates preview deployments for branches through its existing GitHub integration.
 - Merging or pushing to `main` runs the checks and starts a Vercel production build. Vercel runs `pnpm validate` independently, so production does not depend on a race with GitHub Actions.
 - Keep `main` as the Vercel project's production branch. The build/install settings and enabled Git deployments live in `vercel.json`.
