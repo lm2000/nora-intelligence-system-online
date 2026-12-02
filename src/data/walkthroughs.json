@@ -145,11 +145,11 @@
       "id": "import",
       "title": "Import",
       "description": "Verify and load the embedded bundle into Qdrant.",
-      "detail": "Import verifies point identity and counts against the document manifest, loads a fresh Qdrant collection and writes job-import.json. In a local test, a simulated Qdrant connection failure stopped the second update and left the first release active. Separate activation checks rejected a missing import record and an import record with no collection named in coverage. Changing the text of an existing Qdrant point caused bundle verification to report a metadata error. Later, reading a modified prepared file by its original content hash raised a checksum error. In a separate local test, Qdrant accepted 128 of 129 points before the second write was interrupted. B had no import receipt. A retry against that collection preserved the 128 points and failed. Search and read still returned revision A.",
+      "detail": "Import verifies point identity and counts against the document manifest, loads a fresh Qdrant collection and writes job-import.json. In a local test, a simulated Qdrant connection failure stopped the second update and left the first release active. Separate activation checks rejected a missing import record and an import record with no collection named in coverage. Changing the text of an existing Qdrant point caused bundle verification to report a metadata error. Later, reading a modified prepared file by its original content hash raised a checksum error. In a separate local test, Qdrant accepted 128 of 129 points before the second write was interrupted. B had no import receipt. A retry against that collection preserved the 128 points and failed. Search and read still returned revision A. When the final write succeeded but its acknowledgement was lost, all 129 expected IDs were present. Retrying the same bundle in that collection verified it and wrote the import receipt.",
       "source": {
-        "path": "docs/evaluation/VALIDATION.md",
-        "commit": "93ee2e132ddc16f5b98ec65b045bab17026e9a2c",
-        "heading": "Partial import and retry"
+        "path": "docs/workflows/ingestion/README.md",
+        "commit": "9710da3da1489035e7aecd9f86e6fbf7f2d7a6bd",
+        "heading": "Retry after an import timeout"
       },
       "summary": {
         "input": "The embedded bundle and its matching document manifest.",
