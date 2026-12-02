@@ -145,10 +145,10 @@
       "id": "import",
       "title": "Import",
       "description": "Verify and load the embedded bundle into Qdrant.",
-      "detail": "Import verifies point identity and counts against the document manifest, loads a fresh Qdrant collection and writes job-import.json. In a local test, a simulated Qdrant connection failure stopped the second update and left the first release active. Separate activation checks rejected a missing import record and an import record with no collection named in coverage. Changing the text of an existing Qdrant point caused bundle verification to report a metadata error. Later, reading a modified prepared file by its original content hash raised a checksum error. In a separate local test, Qdrant accepted 128 of 129 points before the second write was interrupted. B had no import receipt. A retry against that collection preserved the 128 points and failed. Search and read still returned revision A. When the final write succeeded but its acknowledgement was lost, all 129 expected IDs were present. Retrying the same bundle in that collection verified it and wrote the import receipt.",
+      "detail": "Import verifies point identity and counts against the document manifest, loads a fresh Qdrant collection and writes job-import.json. In a local test, a simulated Qdrant connection failure stopped the second update and left the first release active. Separate activation checks rejected a missing import record and an import record with no collection named in coverage. Changing the text of an existing Qdrant point caused bundle verification to report a metadata error. Later, reading a modified prepared file by its original content hash raised a checksum error. In a separate local test, Qdrant accepted 128 of 129 points before the second write was interrupted. B had no import receipt. A retry against that collection preserved the 128 points and failed. Search and read still returned revision A. In a local HTTP test, Qdrant committed the final point before the client lost the response. Retrying the same bundle in that collection verified all 129 points and wrote the import receipt.",
       "source": {
         "path": "docs/workflows/ingestion/README.md",
-        "commit": "fb7f054877b9b12d5158b0e44b47b0a5e78f426e",
+        "commit": "c85271c210b8e3b4932579813e737c5f3bddacbc",
         "heading": "Retry after an import timeout"
       },
       "summary": {
