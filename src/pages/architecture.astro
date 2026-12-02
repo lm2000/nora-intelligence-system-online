@@ -137,6 +137,7 @@ const indexEntries = [
           <p class="section-label">Ingestion</p>
           <h2 id="manual-ingestion-heading">Preparation stays outside the conversation.</h2>
           <p>Selected knowledge can include project documents, design conversations, saved context, and owned source code. Preserve substantive text and its source version; keep summaries as linked derived documents.</p>
+          <p>Nora can use a Databricks GPU to compute embeddings for chunks missing from the BGE cache. During one verified corpus refresh, a single NVIDIA A10G embedded 16,474 chunks in 8.4 minutes.</p>
         </div>
         <p>Conversion, preparation, embedding, and import/verification are four operator-triggered jobs. They preserve originals and prepare matching text and index releases. Backups precede preparation; verification precedes activation and answer checks. Additions include stored knowledge, and rebuilds use the complete desired set.</p>
       </div>
