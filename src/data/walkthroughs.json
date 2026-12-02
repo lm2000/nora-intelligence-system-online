@@ -145,11 +145,11 @@
       "id": "import",
       "title": "Import",
       "description": "Verify and load the embedded bundle into Qdrant.",
-      "detail": "Import verifies point identity and counts against the document manifest, loads a fresh Qdrant collection and writes job-import.json. In a local test, a simulated Qdrant connection failure stopped the second update and left the first release active. Separate activation checks rejected a missing import record and an import record with no collection named in coverage. Changing the text of an existing Qdrant point caused bundle verification to report a metadata error. Later, reading a modified prepared file by its original content hash raised a checksum error. Recovery from a partially written import remains unverified.",
+      "detail": "Import verifies point identity and counts against the document manifest, loads a fresh Qdrant collection and writes job-import.json. In a local test, a simulated Qdrant connection failure stopped the second update and left the first release active. Separate activation checks rejected a missing import record and an import record with no collection named in coverage. Changing the text of an existing Qdrant point caused bundle verification to report a metadata error. Later, reading a modified prepared file by its original content hash raised a checksum error. In a separate local test, Qdrant accepted 128 of 129 points before the second write was interrupted. B had no import receipt. A retry against that collection preserved the 128 points and failed. Search and read still returned revision A.",
       "source": {
         "path": "docs/evaluation/VALIDATION.md",
-        "commit": "0e0245a342dfd44559da9a3f4e33073f7783c765",
-        "heading": "Rollback, integrity and assembly conflicts"
+        "commit": "93ee2e132ddc16f5b98ec65b045bab17026e9a2c",
+        "heading": "Partial import and retry"
       },
       "summary": {
         "input": "The embedded bundle and its matching document manifest.",
@@ -161,11 +161,11 @@
       "id": "activate-verify",
       "title": "Activate and Verify",
       "description": "Switch the active release and check answers.",
-      "detail": "Ask “What still blocks the Atlas release?” With checklist revision A active, the answer is “The load test and rollback rehearsal remain.” Revision B records that the test passed. Import alone leaves Retrieval on A. With a literal release-directory pin, point the deployment overlay at the verified release containing B and recreate only Retrieval. Once Retrieval serves B’s prepared text and matching collection, search for the changed passage and read it back. If verification fails, local rollback uses activation history to return the active path from B to A. For a service pinned to B, restore the deployment pin to A, recreate only Retrieval, then search and read a known passage from A.",
+      "detail": "Ask “What still blocks the Atlas release?” With checklist revision A active, the answer is “The load test and rollback rehearsal remain.” Revision B records that the test passed. Import alone leaves Retrieval on A. With a literal release-directory pin, point the deployment overlay at the verified release containing B and recreate only Retrieval. In the partial-import test, recreating the disposable, inactive B collection let the same bundle import all 129 expected point IDs. Search and read through the local current pointer returned A until activation, then returned the revised passage from B. Once Retrieval serves B’s prepared text and matching collection, search for the changed passage and read it back. If verification fails, local rollback uses activation history to return the active path from B to A. For a service pinned to B, restore the deployment pin to A, recreate only Retrieval, then search and read a known passage from A.",
       "source": {
         "path": "docs/evaluation/VALIDATION.md",
-        "commit": "0e0245a342dfd44559da9a3f4e33073f7783c765",
-        "heading": "Rollback, integrity and assembly conflicts"
+        "commit": "93ee2e132ddc16f5b98ec65b045bab17026e9a2c",
+        "heading": "Partial import and retry"
       },
       "summary": {
         "input": "The verified collection and matching prepared documents.",
