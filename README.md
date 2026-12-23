@@ -51,7 +51,7 @@ The site builds at the domain root. Historical Pages-era URLs in the preserved a
 - The website is a static build with in-page HTML diagram interactions and a guided fictional walkthrough. It has no live chat functionality.
 - Main navigation: Home, Architecture, Walkthroughs, [Workflows](src/pages/workflows.astro), Use cases, and Founders, each on its own page with its own index. Supporting pages include Decisions, Validation, Reproduce, and the [engineering build story](src/content/case-study/readme.md).
 - Founder profile on `/founders/` is Michael Lvov (alone). The profile array lives in `src/data/site.json`.
-- Public contact supplied by owner: `mailto:michael.lm00@gmail.com`.
+- Public contact supplied by owner: `mailto:contact@nora-intelligence-system.com`.
 - GitHub: `https://github.com/lm2000`.
 - Later, Alla may be appended *only* as a confirmed object with no placeholder.
 

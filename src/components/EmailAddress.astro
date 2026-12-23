@@ -1,4 +1,7 @@
-<p class="contact-email"><a href="mailto:michael.lm00@gmail.com">michael.lm00@gmail.com</a></p>
+---
+import site from '../data/site.json';
+---
+<p class="contact-email"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
 
 <style>
   .contact-email { margin: 16px 0 0; }
@@ -6,6 +9,8 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-size: 16px;
     line-height: 1.5;
     text-decoration: underline;

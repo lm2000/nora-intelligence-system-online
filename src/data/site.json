@@ -17,10 +17,6 @@
       "image": "images/michael-lvov.png",
       "links": [
         {
-          "label": "michael.lm00@gmail.com",
-          "url": "mailto:michael.lm00@gmail.com"
-        },
-        {
           "label": "GitHub profile",
           "url": "https://github.com/lm2000"
         },
@@ -127,11 +123,7 @@
   "contact": {
     "heading": "Have a role or project in mind?",
     "body": "If you have a technical leadership role or AI or data-platform project in mind, I’d be glad to hear about it.",
-    "links": [
-      {
-        "label": "Discuss a role or project",
-        "url": "mailto:michael.lm00@gmail.com"
-      }
-    ]
+    "email": "contact@nora-intelligence-system.com",
+    "label": "Discuss a role or project"
   }
 }
