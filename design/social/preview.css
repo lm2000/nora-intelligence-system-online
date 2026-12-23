@@ -1,0 +1,40 @@
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 700;
+  src: url(../../node_modules/@fontsource/public-sans/files/public-sans-latin-700-normal.woff2);
+}
+* { box-sizing: border-box; margin: 0 }
+body {
+  width: 1200px;
+  height: 630px;
+  padding: 48px 66px;
+  color: #f3f8ff;
+  background: #071827;
+  font: 700 28px/1.2 "Public Sans", sans-serif;
+  --mint: #73ecd9;
+  --rule: #285164;
+}
+header, footer, main, section { display: flex; align-items: center }
+header { gap: 14px; padding-bottom: 24px; border-bottom: 2px solid var(--rule) }
+header img { width: 64px; margin-left: -10px }
+small { color: var(--mint); font-size: 20px; letter-spacing: .095em; text-transform: uppercase }
+header small { margin-left: auto }
+h1 { margin: 43px 0 42px; font-size: 72px; line-height: 1.08; letter-spacing: -.042em }
+main { justify-content: space-between }
+section { flex-direction: column; align-items: flex-start; gap: 12px; font-size: 37px; letter-spacing: -.025em }
+section small { color: #adc2d5; margin-bottom: 6px }
+strong { font-weight: 700; color: var(--mint) }
+.arrow { width: 90px; height: 4px; background: #7692ac; position: relative; margin-inline: 12px }
+.arrow::after {
+  content: ""; position: absolute; right: 0; top: -9px; width: 18px; height: 18px;
+  border: solid #7692ac; border-width: 4px 4px 0 0; transform: rotate(45deg);
+}
+footer {
+  position: absolute; top: 532px; width: 1068px; padding-top: 23px;
+  border-top: 2px solid var(--rule); justify-content: space-between; font-size: 22px; color: #adc2d5;
+}
+.drafts section { width: 440px; border-left: 5px solid #7692ac; padding-left: 28px }
+.drafts section:last-child { border-color: var(--mint) }
+.steps svg { width: 72px; height: 60px; fill: none; stroke: var(--mint); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round }
+.steps .arrow { align-self: flex-start; margin-top: 29px; width: 150px }
+.steps section { gap: 22px; font-size: 38px }
