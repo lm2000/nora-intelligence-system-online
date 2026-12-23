@@ -116,9 +116,7 @@ const indexEntries = [
           <p>I’m open to technical leadership roles and AI or data-platform projects. The Founders page has the fuller profile and contact context.</p>
         </div>
         <div class="hero-actions">
-          {site.contact.links.map(l => (
-            <a class="button button--primary" href={l.url}>{l.label} <span aria-hidden="true">→</span></a>
-          ))}
+          <a class="button button--primary" href={`mailto:${site.contact.email}`}>{site.contact.label} <span aria-hidden="true">→</span></a>
           <a class="button button--ghost" href="https://www.linkedin.com/in/michael-lvov-lm">View my LinkedIn profile</a>
         </div>
         <EmailAddress />
