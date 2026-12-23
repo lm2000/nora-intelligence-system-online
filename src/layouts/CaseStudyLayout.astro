@@ -3,10 +3,10 @@ import SiteLayout from './SiteLayout.astro';
 import PageIndex from '../components/PageIndex.astro';
 import CaseStudyLinks from '../components/CaseStudyLinks.astro';
 import CaseWorkflowDiagram from '../components/CaseWorkflowDiagram.astro';
-interface Props { title: string; summary: string; path: string; kind: string; returnAnchor: 'interview-preparation' | 'client-research' | 'ai-data-readiness'; workflow?: 'career' | 'agency'; }
-const { title, summary, path, kind, returnAnchor, workflow } = Astro.props;
+interface Props { title: string; summary: string; path: string; kind: string; returnAnchor: 'interview-preparation' | 'client-research' | 'ai-data-readiness'; workflow?: 'career' | 'agency'; socialImage?: string; socialImageAlt?: string; }
+const { title, summary, path, kind, returnAnchor, workflow, socialImage, socialImageAlt } = Astro.props;
 ---
-<SiteLayout title={`${title} — Nora SuperIntelligence Lab`} description={summary} path={path}>
+<SiteLayout title={`${title} — Nora SuperIntelligence Lab`} description={summary} path={path} socialImage={socialImage} socialImageAlt={socialImageAlt}>
   <article class="container content-page case-study">
     <p class="section-label">{kind}</p>
     <h1 id="overview">{title}</h1>
