@@ -3,8 +3,13 @@ import { href } from '../lib/constants.mjs';
 ---
 
 <figure class="architecture-overview" aria-labelledby="architecture-overview-title">
-  <figcaption id="architecture-overview-title">Two entry paths. One AI Coordinator.</figcaption>
+  <figcaption id="architecture-overview-title">How clients reach the AI Coordinator</figcaption>
   <ul class="entry-paths" aria-label="Client entry paths">
+    <li>
+      <strong>Optional model API</strong>
+      <p>Model picker → AI Gateway <span class="technology">Aperture</span></p>
+      <p class="path-target">Selecting Nora sends the request to Coordination.</p>
+    </li>
     <li>
       <strong>Browser access</strong>
       <p>Browser UI <span class="technology">CopilotKit</span></p>
@@ -19,7 +24,7 @@ import { href } from '../lib/constants.mjs';
   <div class="convergence" aria-hidden="true"><svg viewBox="0 0 20 28"><path d="M10 0v24m-5-5 5 5 5-5" /></svg></div>
   <div class="coordinator">
     <h3>AI Coordinator</h3>
-    <p>Plans and delegates work, selects model routes, then combines results into an answer or artifact.</p>
+    <p>The public graph retrieves evidence and answers questions. The target design adds specialist delegation and combines results.</p>
     <span class="technology">Deep Agents / LangGraph</span>
   </div>
   <p class="service-intro">Uses these services as the task requires:</p>
@@ -29,8 +34,8 @@ import { href } from '../lib/constants.mjs';
       <dd>Retrieval MCP searches and reads prepared sources using BGE and Qdrant. Ingestion prepares them outside conversations.</dd>
     </div>
     <div>
-      <dt><a href={href('#model-routing')}>Model backends</a></dt>
-      <dd>Ollama and Fireworks execute selected model calls.</dd>
+      <dt><a href={href('#model-routing')}>AI Gateway and model providers</a></dt>
+      <dd>Aperture routes the coordinator’s model calls to DeepSeek or Ollama Cloud.</dd>
     </div>
     <div>
       <dt><a href={href('/workflows/#artifact-review')}>Evaluation</a></dt>

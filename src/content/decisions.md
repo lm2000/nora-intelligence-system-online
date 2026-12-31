@@ -16,6 +16,14 @@
 
 See [Architecture](../architecture/#system-map) for the component boundaries.
 
+<h2 id="ai-gateway" data-index-label="AI Gateway">One catalog for Nora and provider models</h2>
+
+**Choice.** Aperture routes model requests. A client can select a provider directly or ask Nora to retrieve evidence first. Coordination keeps the conversation and chooses an approved provider for each inference call.
+
+**Tradeoff.** In this design a request through Nora crosses the gateway twice. The second call must target a provider model to avoid a loop. Verify the destination in the trace and count each provider attempt once, even when several attempts belong to one question.
+
+See [the two request paths](../architecture/#model-routing).
+
 <h2 id="approach-and-tradeoffs" data-index-label="Request bounds">Execution and request bounds</h2>
 
 **Choice.** A turn allows three retrieval calls including initial Grounding, four logical model calls, bounded provider retries, and one no-tool word-length repair within that model allowance. Source text is reference material rather than executable instructions. Simple, general, reasoning and specialized model routes select inference for each step; Ollama and Fireworks are backends, while DeepSeek is a model family.
