@@ -6,7 +6,7 @@ import { href } from '../lib/constants.mjs';
   <h3 id="home-map-heading">How the AI agent harness fits together.</h3>
 <div class="home-map-mobile" aria-label="System overview"><ol>
 <li><span>01</span><div><strong>Browser or MCP client</strong><p>HTTP / AG-UI and MCP tool access reach one coordinator.</p></div></li>
-<li><span>02</span><div><strong>AI Coordinator</strong><p>Coordination connects retrieval, model calls and PostgreSQL conversation state.</p></div></li>
+<li><span>02</span><div><strong>AI Coordinator</strong><p>Coordination retrieves evidence and keeps conversation state in PostgreSQL. An optional Aperture gateway routes model calls.</p></div></li>
 <li><span>03</span><div><strong>Knowledge and review</strong><p>Retrieval MCP uses BGE and Qdrant. Separate review routes support human approval.</p></div></li>
 <li><span>04</span><div><strong>Ingestion outside the conversation</strong><p>Operator jobs prepare matching text and index releases.</p></div></li>
 </ol></div>
@@ -79,9 +79,9 @@ import { href } from '../lib/constants.mjs';
       <g class="map-node map-node--provider">
         <rect x="218" y="360" width="174" height="98" rx="16" />
         <text class="map-node-tag" x="236" y="384">INFERENCE</text>
-        <text class="map-node-title" x="236" y="411">Model backends</text>
-        <text class="map-node-detail" x="236" y="430">Ollama Cloud /</text>
-        <text class="map-node-detail" x="236" y="447">Fireworks.ai</text>
+        <text class="map-node-title" x="236" y="411">Optional gateway</text>
+        <text class="map-node-detail" x="236" y="430">Aperture routes</text>
+        <text class="map-node-detail" x="236" y="447">provider calls</text>
       </g>
       <g class="map-node map-node--storage">
         <rect x="412" y="360" width="174" height="98" rx="16" />
