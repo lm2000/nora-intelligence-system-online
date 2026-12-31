@@ -91,7 +91,7 @@ const indexEntries = [
           <p class="section-label">Target architecture</p>
           <h2 id="system-map-heading">Components, state, and system boundaries.</h2>
         </div>
-        <p>The AI Coordinator decides which evidence and model a task needs. LangGraph tracks steps and state inside Coordination. The <a href="#model-routing">Aperture AI Gateway</a> checks access and routes model requests. The diagram shows the public harness design, including specialist delegation and evaluation routes.</p>
+        <p>The public snapshot runs one bounded question-answering graph and replays saved reviews offline. The target design adds specialist delegation and separate evaluation routes. LangGraph tracks steps inside Coordination. An optional <a href="#model-routing">Aperture AI Gateway</a> handles model requests.</p>
       </div>
       <ResponsiveSystemDiagram>
         <div class="diagram-figure--component" aria-labelledby="system-map-heading">
@@ -130,7 +130,8 @@ const indexEntries = [
           <p>In this fictional example, Nora retrieves release notes and sends the relevant passages to an approved model. The outbound list excludes Nora itself to prevent a loop.</p>
         </article>
       </div>
-      <p>In this gateway design, Nora filters models by capability and keeps eligible models in the configured order. A trace should show each provider attempt separately. Count its cost once and keep missing prices unresolved. Two concurrent calls alone do not prove that two agents worked independently.</p>
+      <p><strong>Public selector.</strong> The selector prefers models that match the requested quality and capabilities, then weighs configured cost and latency estimates. If none match, it can rank the remaining viable models. A fallback may miss a requested capability.</p>
+      <p><strong>Gateway design.</strong> Check that each outbound call ends at a provider. Count each attempt once and keep unknown costs unresolved. A limit on calls alone cannot guarantee a spending cap.</p>
       <div class="diagram-figure--component" aria-labelledby="model-routing-heading">
         <Diagram
           showTitle={false}

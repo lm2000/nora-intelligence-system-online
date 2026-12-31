@@ -6,7 +6,7 @@ import { href } from '../lib/constants.mjs';
   <figcaption id="architecture-overview-title">How clients reach the AI Coordinator</figcaption>
   <ul class="entry-paths" aria-label="Client entry paths">
     <li>
-      <strong>Model API</strong>
+      <strong>Optional model API</strong>
       <p>Model picker → AI Gateway <span class="technology">Aperture</span></p>
       <p class="path-target">Selecting Nora sends the request to Coordination.</p>
     </li>
@@ -24,7 +24,7 @@ import { href } from '../lib/constants.mjs';
   <div class="convergence" aria-hidden="true"><svg viewBox="0 0 20 28"><path d="M10 0v24m-5-5 5 5 5-5" /></svg></div>
   <div class="coordinator">
     <h3>AI Coordinator</h3>
-    <p>Plans and delegates work, selects model routes, then combines results into an answer or artifact.</p>
+    <p>The public graph retrieves evidence and answers questions. The target design adds specialist delegation and combines results.</p>
     <span class="technology">Deep Agents / LangGraph</span>
   </div>
   <p class="service-intro">Uses these services as the task requires:</p>
