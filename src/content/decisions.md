@@ -8,7 +8,9 @@
 
 <h2 id="coordination-and-tools" data-index-label="Coordination and tools">One coordinator, shared tool access</h2>
 
-**Choice.** One AI Coordinator plans tasks, delegates focused work to specialist subagents, selects model routes and synthesizes results. Deep Agents/LangGraph and PostgreSQL checkpoints support the shared task lifecycle in the Coordination process. Browser HTTP/AG-UI and MCP clients reach the same coordinator. The MCP Gateway (LiteLLM Proxy) provides tool access; the embedded MCP Server (FastMCP) exposes `ask_nis(question, thread_id=None)` with a plain answer and conversation UUID.
+**Public snapshot.** One graph retrieves evidence and answers questions.
+
+**Target design.** The AI Coordinator plans tasks, delegates focused work to specialists, selects model routes and combines results. Deep Agents/LangGraph and PostgreSQL checkpoints support the shared task lifecycle in the Coordination process. Browser HTTP/AG-UI and MCP clients reach the same coordinator. The MCP Gateway (LiteLLM Proxy) provides tool access; the embedded MCP Server (FastMCP) exposes `ask_nis(question, thread_id=None)` with a plain answer and conversation UUID.
 
 **Why.** Shared coordination keeps task state and conversation handling consistent across clients. Retrieval MCP owns query encoding and source/index access, so clients do not need storage details. Task orchestration and inference selection remain separate decisions.
 
@@ -18,7 +20,7 @@ See [Architecture](../architecture/#system-map) for the component boundaries.
 
 <h2 id="ai-gateway" data-index-label="AI Gateway">One catalog for Nora and provider models</h2>
 
-**Choice.** Aperture routes model requests. A client can select a provider directly or ask Nora to retrieve evidence first. Coordination keeps the conversation and chooses an approved provider for each inference call.
+**Optional gateway design.** Aperture routes model requests. A client can select a provider directly or ask Nora to retrieve evidence first. Coordination keeps the conversation and chooses an approved provider for each inference call.
 
 **Tradeoff.** In this design a request through Nora crosses the gateway twice. The second call must target a provider model to avoid a loop. Verify the destination in the trace and count each provider attempt once, even when several attempts belong to one question.
 
@@ -26,7 +28,7 @@ See [the two request paths](../architecture/#model-routing).
 
 <h2 id="approach-and-tradeoffs" data-index-label="Request bounds">Execution and request bounds</h2>
 
-**Choice.** A turn allows three retrieval calls including initial Grounding, four logical model calls, bounded provider retries, and one no-tool word-length repair within that model allowance. Source text is reference material rather than executable instructions. Simple, general, reasoning and specialized model routes select inference for each step; Ollama and Fireworks are backends, while DeepSeek is a model family.
+**Public defaults.** A turn allows three retrieval calls including initial Grounding and four logical model calls. One word-length repair without tools counts toward those four calls. Provider retries have separate limits. Call counts alone cannot guarantee a spending cap. See the [public turn limits](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/main/docs/agents/README.md#retrieval-and-model-bounds). Source text is reference material rather than executable instructions. Simple, general, reasoning and specialized model routes select inference for each step; Ollama and Fireworks are backends, while DeepSeek is a model family.
 
 **Example.** A user asks for the SLA in the *Manual ingestion* guide. When automatic search finds the guide and automatic read opens it, one of the three retrieval calls remains. In the [verified example](https://github.com/lm2000/nora-ai-knowledge-agent-harness-public/blob/7fca6f552b587900a3cdc517dce8d85cb630e321/docs/agents/README.md#answer-behavior), the model requests two more searches together. Only the first reaches Retrieval. The next turn gets a fresh budget, even in the same conversation.
 
